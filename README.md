@@ -199,7 +199,7 @@ node scripts/e2e.mjs
 
 ## 12. 部署
 
-见 [docs/DEPLOY.md](docs/DEPLOY.md)：单机 Node 部署、Nginx 反代 + HTTPS、纯静态托管 + 独立 API 两种方式。
+见 [docs/DEPLOY.md](docs/DEPLOY.md)：单机 Node 部署、Nginx 反代 + HTTPS、纯静态托管 + 独立 API，以及 GitHub Pages（已内置 Actions 工作流）。
 
 ---
 

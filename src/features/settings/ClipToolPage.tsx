@@ -11,7 +11,10 @@ export function ClipToolPage() {
   const [copied, setCopied] = useState(false);
   const [demo, setDemo] = useState('');
 
-  const origin = typeof window !== 'undefined' ? window.location.origin : '';
+  const origin =
+    typeof window !== 'undefined'
+      ? `${window.location.origin}${import.meta.env.BASE_URL.replace(/\/$/, '')}`
+      : '';
   const bookmarklet = useMemo(() => buildBookmarklet(origin), [origin]);
 
   const copy = async () => {

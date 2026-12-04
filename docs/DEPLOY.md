@@ -112,6 +112,23 @@ server {
 
 ---
 
+## 方案 D：GitHub Pages（仅前端，零成本）
+
+仓库已内置 `.github/workflows/deploy-pages.yml`：push 到 `master` 即自动执行
+`npm ci → typecheck → 单测 → build → 发布`。
+
+1. 仓库 **Settings → Pages → Build and deployment → Source 选「GitHub Actions」**；
+2. push 后等待 Actions 完成，地址形如 `https://<user>.github.io/jobpilot/`；
+3. 首次访问后即可「添加到主屏幕」。
+
+注意：
+
+- 免费账号的 Pages **只支持 public 仓库**（私有仓库需 GitHub Pro/Team）；
+- 项目页部署在子路径，构建时通过 `VITE_BASE=/jobpilot/` 注入，`404.html` 由工作流复制 `index.html` 实现 SPA 回退；
+- **Pages 上没有 Node 后端**：AI 与同步会显示「服务端不可达」，自动降级为本地规则。要启用 AI，请按方案 A/B 单独部署 `server/`，再在 App 的「我的 → 设置 → API Base URL」里填后端地址（需在后端 `CORS_ORIGIN` 放行 Pages 域名）。
+
+---
+
 ## 数据库
 
 - 默认 SQLite（`node:sqlite`，无需安装数据库）。

@@ -64,6 +64,8 @@ function RouteError() {
   );
 }
 
+const BASE = import.meta.env.BASE_URL.replace(/\/$/, '') || '/';
+
 export const router = createBrowserRouter([
   {
     element: <RootLayout />,
@@ -112,4 +114,6 @@ export const router = createBrowserRouter([
       },
     ],
   },
-]);
+], {
+  basename: BASE,
+});
