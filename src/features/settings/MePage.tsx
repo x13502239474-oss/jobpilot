@@ -14,6 +14,7 @@ import {
   CalendarDays,
   Scissors,
   Send,
+  Filter,
 } from 'lucide-react';
 import { useData } from '@/stores/data';
 import { TopBar } from '@/components/TopBar';
@@ -61,6 +62,7 @@ export function MePage() {
     { icon: UserRound, label: '个人档案', desc: '基本信息、经历、技能', to: '/profile' },
     { icon: Send, label: '投递工作台', desc: '按匹配度排队，逐个完成投递', to: '/apply' },
     { icon: Scissors, label: 'JD 剪藏工具', desc: '招聘网站一点，岗位自动入库', to: '/me/clip' },
+    { icon: Filter, label: '批量筛选', desc: '按匹配度/城市/硬条件筛岗位', to: '/screening' },
     { icon: Layers, label: '批量处理', desc: '一次处理多个岗位', to: '/batch' },
     { icon: CalendarDays, label: '面试管理', desc: '日程与面试准备', to: '/interviews' },
     { icon: BarChart3, label: '数据统计', desc: '转化率与渠道效果', to: '/analytics' },

@@ -371,6 +371,37 @@ const run = async () => {
   const queueAfter = await page.getByRole('button', { name: '开始投递' }).count();
   step('标记已投递并出队', queueAfter === queueBefore - 1, `${queueBefore} → ${queueAfter}`);
 
+  // 25. 批量筛选：条件过滤 + 多选 → 投递队列
+  await page.goto(`${BASE}/screening`, { waitUntil: 'domcontentloaded' });
+  await page.waitForTimeout(700);
+  const screenTotal = await page.locator('text=符合条件').first().textContent();
+  step('批量筛选页渲染', Boolean(screenTotal && screenTotal.includes('符合条件')), (screenTotal ?? '').trim().slice(0, 30));
+  await shot(page, '16-screening');
+
+  await page.getByRole('button', { name: '70+', exact: true }).click();
+  await page.waitForTimeout(400);
+  const afterFilter = await page.locator('text=符合条件').first().textContent();
+  step('按匹配度筛选生效', Boolean(afterFilter), (afterFilter ?? '').trim().slice(0, 30));
+
+  await page.getByRole('button', { name: '不限', exact: true }).click();
+  await page.waitForTimeout(300);
+  await page.getByRole('button', { name: '全选', exact: true }).click();
+  await page.waitForTimeout(300);
+  const selectedCount = await page.getByRole('button', { name: /去投递（\d+）/ }).count();
+  step('批量全选可用', selectedCount > 0);
+  await page.getByRole('button', { name: /去投递（\d+）/ }).click();
+  await page.waitForTimeout(800);
+  const presetBanner = await page.locator('text=仅显示批量筛选中的').count();
+  step('筛选结果带入投递队列', page.url().includes('/apply?jobs=') && presetBanner > 0, page.url().replace(BASE, '').slice(0, 48));
+
+  // 26. 打招呼语生成与复制
+  await page.getByRole('button', { name: '开始投递' }).first().click();
+  await page.waitForTimeout(600);
+  const greetBox = page.locator('textarea').first();
+  const greetText = await greetBox.inputValue();
+  step('自动生成打招呼语', greetText.length > 20, `${greetText.slice(0, 26)}…`);
+  await shot(page, '17-apply-greeting');
+
   await browser.close();
 
   console.log('\n==== 汇总 ====');

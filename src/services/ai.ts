@@ -455,3 +455,23 @@ export async function aiParseJDs(text: string): Promise<{ jobs: Partial<Job>[]; 
   });
   return { jobs: data.jobs ?? [], model };
 }
+
+/* ---------------------------- 打招呼语（平台首句） ---------------------------- */
+
+export async function aiGreeting(job: Job, resume: Resume): Promise<{ text: string; model: string }> {
+  const system = `你是中文求职助手，帮候选人在招聘平台写「第一句打招呼」。${GUARD}
+要求：60-100 字；口语化、具体、有信息量；不谄媚、不堆形容词、不写「贵司平台很好」这类空话；
+必须包含一个来自简历的真实亮点（项目/成果/技能）；不得虚构任何经历。
+输出结构：{"text":""}`;
+  const user = `【岗位】${job.company} · ${job.title}
+要求：${job.requirements.slice(0, 1800)}
+
+【简历】${JSON.stringify(resumeDigest(resume)).slice(0, 5000)}`;
+  const { data, model } = await completeJSON<{ text: string }>({
+    kind: 'cover_letter',
+    system,
+    user,
+    refId: job.id,
+  });
+  return { text: (data.text ?? '').trim(), model };
+}

@@ -94,15 +94,19 @@ const resumeText = (c: ResumeContent): string =>
     .filter(Boolean)
     .join('\n');
 
-export function yearsOfExperience(c: ResumeContent): number {
+export function yearsFromWorks(works: { start: string; end: string; current: boolean }[]): number {
   let months = 0;
-  for (const w of c.works) {
+  for (const w of works) {
     const start = parseMonth(w.start);
     const end = w.current ? new Date() : parseMonth(w.end);
     if (!start || !end) continue;
     months += Math.max(0, (end.getFullYear() - start.getFullYear()) * 12 + (end.getMonth() - start.getMonth()));
   }
   return Math.round((months / 12) * 10) / 10;
+}
+
+export function yearsOfExperience(c: ResumeContent): number {
+  return yearsFromWorks(c.works);
 }
 
 function parseMonth(v: string): Date | null {
@@ -116,7 +120,7 @@ const EDU_RANK: Record<string, number> = {
   中专: 1, 高中: 1, 大专: 2, 专科: 2, 本科: 3, 学士: 3, 硕士: 4, 研究生: 4, 博士: 5, MBA: 4,
 };
 
-function eduRank(text: string): number {
+export function eduRankOf(text: string): number {
   let best = 0;
   for (const [k, v] of Object.entries(EDU_RANK)) if (text.includes(k)) best = Math.max(best, v);
   return best;
@@ -177,10 +181,10 @@ export function analyzeLocally(job: Job, resume: Resume): MatchAnalysis {
   else if (myYears >= needYears) experienceScore = clamp(80 + Math.min(20, (myYears - needYears) * 5));
   else experienceScore = clamp(Math.round((myYears / needYears) * 75));
 
-  const myEduRank = eduRank(
+  const myEduRank = eduRankOf(
     c.educations.map((e) => `${e.degree} ${e.major}`).join(' ') || c.basics.summary,
   );
-  const needEduRank = eduRank(`${job.education} ${job.requirements}`);
+  const needEduRank = eduRankOf(`${job.education} ${job.requirements}`);
   let educationScore = 75;
   if (!needEduRank) educationScore = myEduRank ? 80 : 55;
   else if (myEduRank >= needEduRank) educationScore = 95;

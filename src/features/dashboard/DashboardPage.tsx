@@ -8,6 +8,7 @@ import {
   ChevronRight,
   FilePlus2,
   FileText,
+  Filter,
   Layers,
   Plus,
   Send,
@@ -24,7 +25,7 @@ const QUICK = [
   { to: '/resumes/new', label: '新建简历', icon: FilePlus2 },
   { to: '/resumes/upload', label: '上传简历', icon: Upload },
   { to: '/jobs/new', label: '添加岗位', icon: Plus },
-  { to: '/batch/new', label: '批量分析', icon: Layers },
+  { to: '/screening', label: '批量筛选', icon: Filter },
   { to: '/applications/new', label: '记录投递', icon: Send },
   { to: '/interviews/new', label: '面试计划', icon: CalendarDays },
 ];

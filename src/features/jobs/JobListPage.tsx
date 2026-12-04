@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
-import { Briefcase, Plus, Search, Star, ClipboardPaste, X } from 'lucide-react';
+import { Briefcase, ChevronRight, Filter, Plus, Search, Star, ClipboardPaste, X } from 'lucide-react';
 import { useData } from '@/stores/data';
 import { TopBar } from '@/components/TopBar';
 import { Badge, EmptyState, ScoreDot, cx } from '@/components/ui';
@@ -114,6 +114,13 @@ export function JobListPage() {
           <span className="mx-1 w-px shrink-0 bg-[var(--color-line)]" />
           <button
             type="button"
+            onClick={() => navigate('/screening')}
+            className="flex shrink-0 items-center gap-1 rounded-full border border-[var(--color-brand-100)] bg-[var(--color-brand-50)] px-3 py-1.5 text-[12.5px] text-[var(--color-brand-700)]"
+          >
+            <Filter size={12} /> 批量筛选
+          </button>
+          <button
+            type="button"
             onClick={() => setParam('sort', sort === 'match' ? 'recent' : 'match')}
             className={cx(
               'shrink-0 rounded-full border px-3 py-1.5 text-[12.5px]',
@@ -127,7 +134,19 @@ export function JobListPage() {
         </div>
       </div>
 
-      <div className="mt-3 space-y-2">
+      <button
+        type="button"
+        onClick={() => navigate('/screening')}
+        className="mt-2.5 flex w-full items-center gap-2 rounded-[10px] border border-[var(--color-line)] bg-white px-3 py-2.5 text-left"
+      >
+        <Filter size={14} className="shrink-0 text-[var(--color-brand-600)]" />
+        <span className="min-w-0 flex-1 text-[12.5px] leading-snug text-[var(--color-ink-700)]">
+          批量筛选：按匹配度、城市、薪资、硬条件筛出可投岗位
+        </span>
+        <ChevronRight size={15} className="shrink-0 text-[var(--color-ink-400)]" />
+      </button>
+
+      <div className="mt-2 space-y-2">
         {list.length === 0 ? (
           <div className="card">
             <EmptyState

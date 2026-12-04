@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import {
   ArrowUpRight,
   CheckCircle2,
@@ -15,6 +15,8 @@ import { TopBar } from '@/components/TopBar';
 import { Badge, EmptyState, ScoreDot, Segmented, Spinner, cx } from '@/components/ui';
 import { Sheet } from '@/components/Sheet';
 import { localCoverLetter } from '@/services/tailor';
+import { localGreeting } from '@/services/greeting';
+import { aiGreeting } from '@/services/ai';
 import { uid } from '@/services/utils';
 import { toast } from '@/stores/ui';
 import type { Application, Job } from '@/types';
@@ -25,10 +27,14 @@ import type { Application, Job } from '@/types';
  */
 export function ApplyQueuePage() {
   const navigate = useNavigate();
+  const [params] = useSearchParams();
+  const preset = useMemo(() => new Set((params.get('jobs') ?? '').split(',').filter(Boolean)), [params]);
   const { jobs, analyses, resumes, applications, upsert } = useData();
   const [filter, setFilter] = useState<'ready' | 'all'>('ready');
   const [activeId, setActiveId] = useState<string | null>(null);
   const [letter, setLetter] = useState('');
+  const [greeting, setGreeting] = useState('');
+  const [aiBusy, setAiBusy] = useState(false);
   const [busy, setBusy] = useState(false);
 
   const queue = useMemo(() => {
@@ -44,10 +50,11 @@ export function ApplyQueuePage() {
         return { job, analysis, resume, tailored, applied: appliedJobIds.has(job.id) };
       })
       .filter((r) => !r.applied)
+      .filter((r) => (preset.size ? preset.has(r.job.id) : true))
       .filter((r) => (filter === 'ready' ? Boolean(r.analysis) : true))
       .sort((a, b) => (b.analysis?.overall ?? -1) - (a.analysis?.overall ?? -1));
     return rows;
-  }, [jobs, analyses, resumes, applications, filter]);
+  }, [jobs, analyses, resumes, applications, filter, preset]);
 
   const appliedToday = applications.filter((a) => a.appliedAt === new Date().toISOString().slice(0, 10)).length;
   const active = queue.find((r) => r.job.id === activeId) ?? null;
@@ -67,6 +74,33 @@ export function ApplyQueuePage() {
       toast('求职信已复制，去招聘平台粘贴', 'ok');
     } catch {
       toast('复制失败，请手动选择文本', 'error');
+    }
+  };
+
+  const copyGreeting = async () => {
+    try {
+      await navigator.clipboard.writeText(greeting);
+      toast('打招呼语已复制，去平台粘贴', 'ok');
+    } catch {
+      toast('复制失败，请手动选择文本', 'error');
+    }
+  };
+
+  const optimizeGreeting = async () => {
+    if (!active?.resume) return;
+    setAiBusy(true);
+    try {
+      const { text } = await aiGreeting(active.job, active.resume);
+      if (text) {
+        setGreeting(text);
+        toast('已用 AI 重写', 'ok');
+      } else {
+        toast('AI 没有返回内容', 'error');
+      }
+    } catch (e) {
+      toast(e instanceof Error ? e.message : 'AI 生成失败', 'error');
+    } finally {
+      setAiBusy(false);
     }
   };
 
@@ -105,6 +139,7 @@ export function ApplyQueuePage() {
     if (!row) return;
     setActiveId(id);
     setLetter(row.resume ? localCoverLetter(row.job, row.resume) : '');
+    setGreeting(row.resume ? localGreeting(row.job, row.resume) : '');
   };
 
   return (
@@ -121,6 +156,15 @@ export function ApplyQueuePage() {
       />
 
       <div className="mt-3 space-y-3">
+        {preset.size > 0 && (
+          <div className="flex items-center gap-2 rounded-[10px] border border-[var(--color-line)] bg-white px-3 py-2 text-[12.5px] text-[var(--color-ink-700)]">
+            <span className="flex-1">仅显示批量筛选中的 {preset.size} 个岗位</span>
+            <button type="button" className="text-[var(--color-brand-600)]" onClick={() => navigate('/apply', { replace: true })}>
+              显示全部
+            </button>
+          </div>
+        )}
+
         <section className="rounded-[12px] border border-[var(--color-brand-100)] bg-[var(--color-brand-50)] px-4 py-3">
           <div className="flex items-start gap-2">
             <Zap size={16} className="mt-0.5 shrink-0 text-[var(--color-brand-600)]" />
@@ -258,6 +302,30 @@ export function ApplyQueuePage() {
             <p className="text-center text-[11px] text-[var(--color-ink-400)]">
               在招聘平台完成投递后，回到这里点「标记已投递」
             </p>
+
+            <section>
+              <div className="mb-1 flex items-center justify-between">
+                <h3 className="text-[12.5px] font-medium text-[var(--color-ink-500)]">打招呼语（平台第一句）</h3>
+                <button
+                  type="button"
+                  className="text-[12px] text-[var(--color-brand-600)] disabled:opacity-50"
+                  onClick={optimizeGreeting}
+                  disabled={aiBusy || !active.resume}
+                >
+                  {aiBusy ? '生成中…' : 'AI 重写'}
+                </button>
+              </div>
+              <textarea
+                className="input leading-relaxed"
+                rows={6}
+                value={greeting}
+                onChange={(e) => setGreeting(e.target.value)}
+                placeholder="选择岗位后自动生成，可自行修改"
+              />
+              <button type="button" className="btn btn-sm btn-secondary mt-1.5" onClick={copyGreeting} disabled={!greeting}>
+                <ClipboardCopy size={13} /> 复制打招呼语
+              </button>
+            </section>
 
             {active.analysis && (
               <section className="card px-3.5 py-3">

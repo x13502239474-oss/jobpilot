@@ -14,6 +14,7 @@ import { JobEditPage } from '@/features/jobs/JobEditPage';
 import { JobImportPage } from '@/features/jobs/JobImportPage';
 import { JobDetailPage } from '@/features/jobs/JobDetailPage';
 import { JobClipPage } from '@/features/jobs/JobClipPage';
+import { ScreeningPage } from '@/features/jobs/ScreeningPage';
 import { MatchPage } from '@/features/matching/MatchPage';
 import { BatchListPage } from '@/features/batch/BatchListPage';
 import { BatchNewPage } from '@/features/batch/BatchNewPage';
@@ -84,6 +85,7 @@ export const router = createBrowserRouter([
           { path: 'jobs/new', element: <JobEditPage /> },
           { path: 'jobs/import', element: <JobImportPage /> },
           { path: 'clip', element: <JobClipPage /> },
+          { path: 'screening', element: <ScreeningPage /> },
           { path: 'jobs/:id', element: <JobDetailPage /> },
           { path: 'jobs/:id/edit', element: <JobEditPage /> },
           { path: 'jobs/:id/match', element: <MatchPage /> },

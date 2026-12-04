@@ -195,10 +195,19 @@ a {
   }
 }
 
-/* 桌面端内容区已无底部导航，操作条回到视口底部 */
+/* 手机端：内容短时 sticky 会浮在半空，改成固定贴住标签栏上方，并给页面留出高度 */
 @media (max-width: 1023px) {
   .action-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: calc(var(--tabbar-h) + var(--safe-bottom));
+    margin: 0;
+    padding: 10px calc(16px + var(--safe-right)) 10px calc(16px + var(--safe-left));
     box-shadow: 0 -6px 16px rgba(13, 21, 38, 0.06);
+  }
+  body:has(.action-bar) .app-main {
+    padding-bottom: calc(var(--tabbar-h) + var(--safe-bottom) + 88px);
   }
 }
 
