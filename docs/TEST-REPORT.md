@@ -78,6 +78,23 @@
 无控制台错误
 ```
 
+### 3.1 全路由冒烟（21 条）
+
+逐个直接访问（模拟刷新/深链），检查是否落到错误边界或产生控制台错误：
+
+```
+PASS  /              PASS  /jobs/import      PASS  /me
+PASS  /profile       PASS  /batch            PASS  /me/settings
+PASS  /profile/edit  PASS  /batch/new        PASS  /me/data
+PASS  /resumes       PASS  /applications     PASS  /me/ai
+PASS  /resumes/new   PASS  /applications/new PASS  /nope（404 页）
+PASS  /resumes/upload PASS /interviews
+PASS  /jobs          PASS  /interviews/new
+PASS  /jobs/new      PASS  /analytics
+```
+
+21/21 通过，0 控制台错误。详情页（简历/岗位/匹配/批量/投递/面试）在 E2E 主流程中覆盖。
+
 ---
 
 ## 4. 移动端设计验收（iPhone 视口实测）
