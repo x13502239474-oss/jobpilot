@@ -20,13 +20,14 @@ import { TEMPLATES, cloneResume, newResume } from '@/services/defaults';
 import type { Resume, TemplateId } from '@/types';
 import { toast } from '@/stores/ui';
 import { relTime } from '@/services/utils';
+import { deleteOne } from '@/db/idb';
 import { useAfterClose } from '@/hooks/useAfterClose';
 
 type Filter = 'all' | 'general' | 'tailored' | 'upload';
 
 export function ResumeListPage() {
   const navigate = useNavigate();
-  const { resumes, profile, saveProfile, upsert, remove } = useData();
+  const { resumes, profile, upsert, remove } = useData();
   const [filter, setFilter] = useState<Filter>('all');
   const [creating, setCreating] = useState(false);
   const [title, setTitle] = useState('');
@@ -299,8 +300,8 @@ export function ResumeListPage() {
         onCancel={() => setDeleting(null)}
         onConfirm={async () => {
           if (!deleting) return;
+          if (deleting.fileId) await deleteOne('resumeFiles', deleting.fileId);
           await remove('resumes', deleting.id);
-          await saveProfile(profile);
           setDeleting(null);
           toast('已删除', 'ok');
         }}

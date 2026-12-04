@@ -280,6 +280,41 @@ const run = async () => {
   await page.waitForTimeout(1200);
   step('解析结果保存为简历', /\/resumes\/res_/.test(page.url()), page.url().replace(BASE, ''));
 
+  // 19. 同一岗位再次分析（验证无重复提交锁残留）
+  await page.goto(`${BASE}/jobs`, { waitUntil: 'domcontentloaded' });
+  await page.waitForTimeout(400);
+  await page.locator('button:has-text("高级后端工程师")').first().click();
+  await page.waitForTimeout(500);
+  await page.getByRole('button', { name: /重新分析/ }).click();
+  await page.waitForTimeout(400);
+  await page.getByRole('button', { name: '开始分析' }).click();
+  await page.waitForTimeout(1500);
+  const rerunOk = (await page.locator('text=综合匹配').count()) > 0;
+  step('同一岗位重复分析', rerunOk, page.url().replace(BASE, ''));
+
+  // 20. 导出备份（真实下载）
+  await page.goto(`${BASE}/me/data`, { waitUntil: 'domcontentloaded' });
+  await page.waitForTimeout(500);
+  const [download] = await Promise.all([
+    page.waitForEvent('download', { timeout: 10000 }),
+    page.getByRole('button', { name: /导出全部数据/ }).click(),
+  ]);
+  const fname = download.suggestedFilename();
+  step('导出 JSON 备份', /^jobpilot-backup-.*\.json$/.test(fname), fname);
+
+  // 21. 删除简历（确认弹窗 + 列表更新）
+  await page.goto(`${BASE}/resumes`, { waitUntil: 'domcontentloaded' });
+  await page.waitForTimeout(500);
+  const beforeCount = await page.locator('button:has-text("编辑")').count();
+  await page.locator('button[aria-label="更多操作"]').first().click();
+  await page.waitForTimeout(300);
+  await page.getByRole('button', { name: /删除简历/ }).click();
+  await page.waitForTimeout(300);
+  await page.getByRole('button', { name: '删除', exact: true }).click();
+  await page.waitForTimeout(900);
+  const afterCount = await page.locator('button:has-text("编辑")').count();
+  step('删除简历', afterCount === beforeCount - 1, `${beforeCount} → ${afterCount}`);
+
   await browser.close();
 
   console.log('\n==== 汇总 ====');

@@ -244,6 +244,7 @@ export const useData = create<DataState>((set, get) => ({
       applications: s.applications,
       interviews: s.interviews,
       interviewNotes: s.interviewNotes,
+      interviewPreps: s.interviewPreps,
     };
   },
 
@@ -258,6 +259,7 @@ export const useData = create<DataState>((set, get) => ({
     const applications = take<Application>('applications');
     const interviews = take<Interview>('interviews');
     const interviewNotes = take<InterviewNote>('interviewNotes');
+    const interviewPreps = take<InterviewPrep>('interviewPreps');
 
     await putOne('profile', profile);
     await putMany('resumes', resumes);
@@ -268,6 +270,7 @@ export const useData = create<DataState>((set, get) => ({
     await putMany('applications', applications);
     await putMany('interviews', interviews);
     await putMany('interviewNotes', interviewNotes);
+    await putMany('interviewPreps', interviewPreps);
 
     set({
       profile,
@@ -279,7 +282,7 @@ export const useData = create<DataState>((set, get) => ({
       applications,
       interviews,
       interviewNotes,
-      interviewPreps: [],
+      interviewPreps,
     });
   },
 }));

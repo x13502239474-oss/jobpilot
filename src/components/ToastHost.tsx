@@ -8,8 +8,8 @@ export function ToastHost() {
   if (!toasts.length) return null;
   return createPortal(
     <div
-      className="fixed left-0 right-0 z-[60] flex flex-col items-center gap-2 px-4 pointer-events-none"
-      style={{ bottom: 'calc(var(--tabbar-h) + var(--safe-bottom) + 12px)' }}
+      className="fixed left-0 right-0 z-[60] flex flex-col items-center gap-2 px-4 pointer-events-none lg:bottom-6"
+      style={{ bottom: 'calc(var(--tabbar-h) + var(--safe-bottom) + 76px)' }}
       role="status"
       aria-live="polite"
     >

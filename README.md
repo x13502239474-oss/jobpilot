@@ -187,7 +187,7 @@ npm test            # 22 passed
 node scripts/e2e.mjs
 ```
 
-最近一次结果：E2E **22/22 通过，无控制台错误**（iPhone 13 Pro 视口）。详见 [docs/TEST-REPORT.md](docs/TEST-REPORT.md)。
+最近一次结果：E2E **25/25 通过，无控制台错误**（iPhone 13 Pro 视口）。详见 [docs/TEST-REPORT.md](docs/TEST-REPORT.md)。
 
 ---
 

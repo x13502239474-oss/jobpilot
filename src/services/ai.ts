@@ -65,7 +65,14 @@ async function completeJSON<T>(opts: CompleteOptions): Promise<{ data: T; model:
   const key = `${opts.kind}:${opts.refId ?? ''}`;
   if (inflight.has(key)) throw new Error('该任务正在处理中，请勿重复提交');
   inflight.add(key);
+  try {
+    return await doComplete<T>(opts);
+  } finally {
+    inflight.delete(key);
+  }
+}
 
+async function doComplete<T>(opts: CompleteOptions): Promise<{ data: T; model: string }> {
   const { kind, system, user, refId } = opts;
   const timeoutMs = opts.timeoutMs ?? 90000;
   const retries = opts.retries ?? 2;
@@ -178,7 +185,6 @@ async function completeJSON<T>(opts: CompleteOptions): Promise<{ data: T; model:
     createdAt: Date.now(),
     updatedAt: Date.now(),
   });
-  inflight.delete(key);
   if (lastErr instanceof AIUnavailableError) throw lastErr;
   throw new Error(message);
 }
