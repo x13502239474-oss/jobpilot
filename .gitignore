@@ -1,0 +1,33 @@
+# dependencies
+node_modules/
+.pnpm-store/
+
+# build output
+dist/
+dist-ssr/
+*.local
+
+# runtime data & logs
+data/
+*.log
+server.log
+e2e.log
+
+# env
+.env
+.env.*
+!.env.example
+
+# editor / OS
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# test artifacts
+screenshots/debug*.png
+screenshots/dev-*.png
+coverage/
+playwright-report/
+test-results/
