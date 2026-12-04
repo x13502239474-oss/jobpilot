@@ -265,6 +265,7 @@ export function BatchDetailPage() {
             {items.map((it, idx) => {
               const job = jobs.find((j) => j.id === it.jobId);
               const ana = it.analysisId ? analyses.find((a) => a.id === it.analysisId) : null;
+              const resume = it.resumeId ? resumes.find((r) => r.id === it.resumeId) : null;
               const meta = STATUS_META[it.status];
               return (
                 <button key={it.id} type="button" className="row-tap" onClick={() => setDetail(it)}>
@@ -278,11 +279,11 @@ export function BatchDetailPage() {
                       <span className="truncate">{job?.company || '—'}</span>
                       <span>·</span>
                       <span className="shrink-0">{meta.text}</span>
-                      {it.resumeId && (
+                      {resume && (
                         <>
                           <span>·</span>
                           <FileText size={11} className="shrink-0" />
-                          <span className="shrink-0">简历已生成</span>
+                          <span className="max-w-[150px] truncate">{resume.title}</span>
                         </>
                       )}
                     </span>

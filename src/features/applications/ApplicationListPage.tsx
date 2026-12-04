@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
-import { Plus, Search, Send, X } from 'lucide-react';
+import { ArrowUpDown, Plus, Search, Send, X } from 'lucide-react';
 import { useData } from '@/stores/data';
 import { TopBar } from '@/components/TopBar';
 import { Badge, EmptyState, cx } from '@/components/ui';
@@ -15,6 +15,7 @@ export function ApplicationListPage() {
 
   const q = params.get('q') ?? '';
   const status = (params.get('status') as ApplicationStatus | null) ?? null;
+  const sort = params.get('sort') ?? 'date';
 
   const setParam = (k: string, v: string) => {
     const next = new URLSearchParams(params);
@@ -39,8 +40,12 @@ export function ApplicationListPage() {
         if (!kw) return true;
         return `${a.company}${a.title}${a.channel}${a.notes}`.toLowerCase().includes(kw);
       })
-      .sort((a, b) => (a.appliedAt < b.appliedAt ? 1 : a.appliedAt > b.appliedAt ? -1 : b.updatedAt - a.updatedAt));
-  }, [applications, q, status]);
+      .sort((a, b) => {
+        if (sort === 'updated') return b.updatedAt - a.updatedAt;
+        if (sort === 'status') return APP_STATUS_META[b.status].stage - APP_STATUS_META[a.status].stage;
+        return a.appliedAt < b.appliedAt ? 1 : a.appliedAt > b.appliedAt ? -1 : b.updatedAt - a.updatedAt;
+      });
+  }, [applications, q, status, sort]);
 
   return (
     <div>
@@ -91,6 +96,14 @@ export function ApplicationListPage() {
           )}
         </div>
         <div className="no-scrollbar mt-2.5 flex gap-1.5 overflow-x-auto pb-0.5">
+          <button
+            type="button"
+            onClick={() => setParam('sort', sort === 'date' ? 'updated' : sort === 'updated' ? 'status' : 'date')}
+            className="flex shrink-0 items-center gap-1 rounded-full border border-[var(--color-line)] bg-white px-3 py-1.5 text-[12.5px] text-[var(--color-ink-700)]"
+          >
+            <ArrowUpDown size={12} />
+            {sort === 'date' ? '按投递时间' : sort === 'updated' ? '按更新时间' : '按状态阶段'}
+          </button>
           <button
             type="button"
             onClick={() => setParam('status', '')}
