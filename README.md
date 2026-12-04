@@ -2,6 +2,9 @@
 
 面向中国大陆求职者的求职管理 PWA。移动端优先，iPhone Safari 与「添加到主屏幕」后可作为独立 App 长期使用，同时提供桌面端高信息密度的编辑体验。
 
+- **在线体验**：<https://x13502239474-oss.github.io/jobpilot/>（GitHub Pages，仅前端；AI 需另部署 `server/`，未部署时自动走本地规则）
+- **仓库**：<https://github.com/x13502239474-oss/jobpilot>
+
 > 不是简历模板站，也不是自动投递机器人：它管理你的求职全过程——档案、简历版本、岗位、匹配分析、批量定制、投递与面试。
 
 ![移动端首页](screenshots/01-dashboard-empty.png)
