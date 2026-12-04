@@ -13,6 +13,7 @@ import { JobListPage } from '@/features/jobs/JobListPage';
 import { JobEditPage } from '@/features/jobs/JobEditPage';
 import { JobImportPage } from '@/features/jobs/JobImportPage';
 import { JobDetailPage } from '@/features/jobs/JobDetailPage';
+import { JobClipPage } from '@/features/jobs/JobClipPage';
 import { MatchPage } from '@/features/matching/MatchPage';
 import { BatchListPage } from '@/features/batch/BatchListPage';
 import { BatchNewPage } from '@/features/batch/BatchNewPage';
@@ -20,6 +21,7 @@ import { BatchDetailPage } from '@/features/batch/BatchDetailPage';
 import { ApplicationListPage } from '@/features/applications/ApplicationListPage';
 import { ApplicationEditPage } from '@/features/applications/ApplicationEditPage';
 import { ApplicationDetailPage } from '@/features/applications/ApplicationDetailPage';
+import { ApplyQueuePage } from '@/features/applications/ApplyQueuePage';
 import { InterviewListPage } from '@/features/interviews/InterviewListPage';
 import { InterviewEditPage } from '@/features/interviews/InterviewEditPage';
 import { InterviewDetailPage } from '@/features/interviews/InterviewDetailPage';
@@ -28,6 +30,7 @@ import { MePage } from '@/features/settings/MePage';
 import { SettingsPage } from '@/features/settings/SettingsPage';
 import { DataPage } from '@/features/settings/DataPage';
 import { AIPage } from '@/features/settings/AIPage';
+import { ClipToolPage } from '@/features/settings/ClipToolPage';
 
 function NotFound() {
   return (
@@ -80,6 +83,7 @@ export const router = createBrowserRouter([
           { path: 'jobs', element: <JobListPage /> },
           { path: 'jobs/new', element: <JobEditPage /> },
           { path: 'jobs/import', element: <JobImportPage /> },
+          { path: 'clip', element: <JobClipPage /> },
           { path: 'jobs/:id', element: <JobDetailPage /> },
           { path: 'jobs/:id/edit', element: <JobEditPage /> },
           { path: 'jobs/:id/match', element: <MatchPage /> },
@@ -88,6 +92,7 @@ export const router = createBrowserRouter([
           { path: 'batch/:id', element: <BatchDetailPage /> },
           { path: 'applications', element: <ApplicationListPage /> },
           { path: 'applications/new', element: <ApplicationEditPage /> },
+          { path: 'apply', element: <ApplyQueuePage /> },
           { path: 'applications/:id', element: <ApplicationDetailPage /> },
           { path: 'applications/:id/edit', element: <ApplicationEditPage /> },
           { path: 'interviews', element: <InterviewListPage /> },
@@ -99,6 +104,7 @@ export const router = createBrowserRouter([
           { path: 'me/settings', element: <SettingsPage /> },
           { path: 'me/data', element: <DataPage /> },
           { path: 'me/ai', element: <AIPage /> },
+          { path: 'me/clip', element: <ClipToolPage /> },
           { path: '*', element: <NotFound /> },
         ],
       },

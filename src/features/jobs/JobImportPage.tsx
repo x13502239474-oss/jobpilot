@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { AlertTriangle, CheckSquare, ClipboardPaste, Layers, Square, Sparkles } from 'lucide-react';
+import { AlertTriangle, CheckSquare, ClipboardPaste, Layers, Scissors, Square, Sparkles } from 'lucide-react';
 import { useData } from '@/stores/data';
 import { TopBar } from '@/components/TopBar';
 import { Badge, Field, TextArea, cx } from '@/components/ui';
@@ -117,6 +117,10 @@ export function JobImportPage() {
               </button>
             </div>
           </section>
+
+          <button type="button" className="btn btn-secondary w-full" onClick={() => navigate('/me/clip')}>
+            <Scissors size={16} /> 用「JD 剪藏」在招聘网站一键入库
+          </button>
 
           <div className="rounded-[10px] border border-[var(--color-line)] bg-white px-4 py-3 text-[12.5px] leading-relaxed text-[var(--color-ink-500)]">
             <p className="mb-1 font-medium text-[var(--color-ink-700)]">为什么不自动抓取招聘网站？</p>

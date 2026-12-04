@@ -315,6 +315,62 @@ const run = async () => {
   const afterCount = await page.locator('button:has-text("编辑")').count();
   step('删除简历', afterCount === beforeCount - 1, `${beforeCount} → ${afterCount}`);
 
+  // 22. 剪藏工具页（书签脚本）
+  await page.goto(`${BASE}/me/clip`, { waitUntil: 'domcontentloaded' });
+  await page.waitForTimeout(500);
+  const bmHref = await page.locator('a:has-text("剪藏到 JobPilot")').getAttribute('href');
+  step('剪藏工具生成书签脚本', Boolean(bmHref && bmHref.startsWith('javascript:')), (bmHref ?? '').slice(0, 28));
+
+  // 23. 剪藏落地页：解析 → 保存岗位
+  const clipPayload = {
+    t: '资深后端工程师 - BOSS直聘',
+    u: 'https://www.zhipin.com/job_detail/abc123.html',
+    x: [
+      '公司：云栖科技',
+      '岗位：资深后端工程师',
+      '城市：杭州',
+      '薪资：40-60K·16薪',
+      '学历：本科',
+      '经验：5年以上',
+      '',
+      '岗位职责：',
+      '1. 负责交易中台架构设计与演进；',
+      '2. 推动服务治理与稳定性建设。',
+      '',
+      '任职要求：',
+      '1. 5 年以上 Java 经验，熟悉 Spring Cloud；',
+      '2. 熟悉 MySQL、Redis、Kafka，有分布式事务经验。',
+    ].join('\n'),
+  };
+  const clipB64 = Buffer.from(JSON.stringify(clipPayload), 'utf8').toString('base64');
+  await page.goto(`${BASE}/clip?d=${encodeURIComponent(clipB64)}`, { waitUntil: 'domcontentloaded' });
+  await page.waitForTimeout(700);
+  const clipCompany = await page.locator('input').first().inputValue();
+  const clipTitle = await page.locator('input').nth(1).inputValue();
+  step('剪藏落地页识别字段', clipCompany === '云栖科技' && clipTitle === '资深后端工程师', `${clipCompany} / ${clipTitle}`);
+  await shot(page, '14-clip-review');
+  await page.getByRole('button', { name: /保存到岗位库/ }).click();
+  await page.waitForTimeout(900);
+  step('剪藏岗位保存成功', /\/jobs\/job_/.test(page.url()), page.url().replace(BASE, ''));
+
+  // 24. 投递工作台：分析 → 排队 → 标记已投递
+  await page.getByRole('button', { name: /开始匹配/ }).click();
+  await page.waitForTimeout(400);
+  await page.getByRole('button', { name: '本地规则' }).click();
+  await page.getByRole('button', { name: /开始分析/ }).click();
+  await page.waitForTimeout(1500);
+  await page.goto(`${BASE}/apply`, { waitUntil: 'domcontentloaded' });
+  await page.waitForTimeout(700);
+  const queueBefore = await page.getByRole('button', { name: '开始投递' }).count();
+  step('投递工作台列出待投岗位', queueBefore > 0, `rows=${queueBefore}`);
+  await shot(page, '15-apply-queue');
+  await page.getByRole('button', { name: '开始投递' }).first().click();
+  await page.waitForTimeout(500);
+  await page.getByRole('button', { name: /标记已投递/ }).click();
+  await page.waitForTimeout(1000);
+  const queueAfter = await page.getByRole('button', { name: '开始投递' }).count();
+  step('标记已投递并出队', queueAfter === queueBefore - 1, `${queueBefore} → ${queueAfter}`);
+
   await browser.close();
 
   console.log('\n==== 汇总 ====');

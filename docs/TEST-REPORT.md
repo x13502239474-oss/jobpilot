@@ -14,7 +14,7 @@
 | --- | --- |
 | TypeScript 严格检查（`tsc --noEmit`） | **0 error** |
 | 单元测试（vitest） | **22 / 22 通过** |
-| 端到端验收（Playwright + iPhone 视口） | **25 / 25 通过** |
+| 端到端验收（Playwright + iPhone 视口） | **30 / 30 通过** |
 | 浏览器控制台错误 | **0** |
 | 生产构建 | 通过（PWA 预缓存 16 个资源，约 1.2 MB） |
 | 真机测试 | **未执行**，需在你的 iPhone / Android 上按第 6 节清单完成 |
@@ -38,7 +38,7 @@
 
 ---
 
-## 3. 端到端验收（25）
+## 3. 端到端验收（30）
 
 脚本：`node scripts/e2e.mjs`（真实 Chromium，iPhone 13 Pro 视口）
 
@@ -69,16 +69,21 @@
 | 23 | 同一岗位重复分析（无重复提交锁残留） | PASS |
 | 24 | 导出 JSON 备份（真实触发下载，文件名符合规则） | PASS |
 | 25 | 删除简历（确认弹窗 → 列表数量减少） | PASS |
+| 26 | 剪藏工具页生成 `javascript:` 书签脚本 | PASS |
+| 27 | 剪藏落地页解析页面标题/地址/正文并回填字段 | PASS |
+| 28 | 剪藏内容保存为岗位 | PASS |
+| 29 | 投递工作台按匹配度列出待投岗位 | PASS |
+| 30 | 标记已投递 → 创建记录并出队 | PASS |
 
 运行输出摘要：
 
 ```
 ==== 汇总 ====
-25/25 通过
+30/30 通过
 无控制台错误
 ```
 
-### 3.1 全路由冒烟（21 条）
+### 3.1 全路由冒烟（24 条）
 
 逐个直接访问（模拟刷新/深链），检查是否落到错误边界或产生控制台错误：
 
@@ -91,9 +96,11 @@ PASS  /resumes/new   PASS  /applications/new PASS  /nope（404 页）
 PASS  /resumes/upload PASS /interviews
 PASS  /jobs          PASS  /interviews/new
 PASS  /jobs/new      PASS  /analytics
+PASS  /clip          PASS  /apply
+PASS  /me/clip
 ```
 
-21/21 通过，0 控制台错误。详情页（简历/岗位/匹配/批量/投递/面试）在 E2E 主流程中覆盖。
+24/24 通过，0 控制台错误。详情页（简历/岗位/匹配/批量/投递/面试）在 E2E 主流程中覆盖。
 
 ---
 

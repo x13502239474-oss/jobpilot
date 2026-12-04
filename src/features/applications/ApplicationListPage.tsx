@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
-import { ArrowUpDown, Plus, Search, Send, X } from 'lucide-react';
+import { ArrowUpDown, Plus, Search, Send, X, Zap } from 'lucide-react';
 import { useData } from '@/stores/data';
 import { TopBar } from '@/components/TopBar';
 import { Badge, EmptyState, cx } from '@/components/ui';
@@ -53,14 +53,24 @@ export function ApplicationListPage() {
         title="投递"
         subtitle="求职 CRM · 状态与历史全程可追溯"
         right={
-          <button
-            type="button"
-            onClick={() => navigate('/applications/new')}
-            className="flex h-10 w-10 items-center justify-center rounded-full text-[var(--color-brand-600)]"
-            aria-label="新增投递"
-          >
-            <Plus size={22} />
-          </button>
+          <>
+            <button
+              type="button"
+              onClick={() => navigate('/apply')}
+              className="flex h-10 w-10 items-center justify-center rounded-full text-[var(--color-brand-600)]"
+              aria-label="投递工作台"
+            >
+              <Zap size={19} />
+            </button>
+            <button
+              type="button"
+              onClick={() => navigate('/applications/new')}
+              className="flex h-10 w-10 items-center justify-center rounded-full text-[var(--color-brand-600)]"
+              aria-label="新增投递"
+            >
+              <Plus size={22} />
+            </button>
+          </>
         }
       />
 
