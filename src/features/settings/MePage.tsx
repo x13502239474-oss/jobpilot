@@ -164,7 +164,7 @@ export function MePage() {
           </div>
         </section>
 
-        <p className="pb-2 text-center text-[11px] text-[var(--color-ink-400)]">JobPilot v1.0.0 · 本地优先 · 可离线使用</p>
+        <p className="pb-2 text-center text-[11px] text-[var(--color-ink-400)]">简历狂人 v1.0.0 · 本地优先 · 可离线使用</p>
       </div>
 
       <Sheet open={installOpen} onClose={() => setInstallOpen(false)} title="安装到主屏幕">
@@ -173,13 +173,13 @@ export function MePage() {
             <li>用 <b>Safari</b> 打开本页面（微信内打开需要先「在浏览器中打开」）。</li>
             <li>点击底部中间的「分享」按钮（方框向上箭头）。</li>
             <li>向下滑动，选择「添加到主屏幕」。</li>
-            <li>确认名称后点「添加」，桌面会出现 JobPilot 图标。</li>
+            <li>确认名称后点「添加」，桌面会出现「简历狂人」图标。</li>
             <li>从主屏幕打开即为独立 App 模式，支持离线使用。</li>
           </ol>
         ) : (
           <ol className="list-decimal space-y-2 pl-5 text-[13.5px] leading-relaxed text-[var(--color-ink-700)]">
             <li>在 Chrome / Edge 中打开本页面。</li>
-            <li>点击地址栏右侧的「安装」图标，或菜单中的「安装 JobPilot」。</li>
+            <li>点击地址栏右侧的「安装」图标，或菜单中的「安装简历狂人」。</li>
             <li>确认后即可从桌面/开始菜单启动，窗口独立、支持离线。</li>
           </ol>
         )}

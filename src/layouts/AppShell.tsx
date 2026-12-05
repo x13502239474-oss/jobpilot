@@ -50,8 +50,8 @@ export function AppShell() {
             <span className="text-[13px] font-bold text-white">J</span>
           </div>
           <div>
-            <div className="text-[15px] font-semibold leading-5 tracking-tight">JobPilot</div>
-            <div className="text-[11px] leading-3 text-[var(--color-ink-400)]">求职助手</div>
+            <div className="text-[15px] font-semibold leading-5 tracking-tight">简历狂人</div>
+            <div className="text-[11px] leading-3 text-[var(--color-ink-400)]">智能求职助手</div>
           </div>
         </div>
         <nav className="mt-2 flex-1 overflow-y-auto px-3">

@@ -1,5 +1,5 @@
 /**
- * JobPilot 领域模型
+ * 简历狂人 领域模型
  * 所有实体均带 id / createdAt / updatedAt，统一由仓储层（db/repo.ts）落库。
  */
 

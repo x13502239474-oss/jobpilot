@@ -241,7 +241,7 @@ const run = async () => {
   await page.reload({ waitUntil: 'domcontentloaded' }).catch(() => {});
   await page.waitForTimeout(1500);
   const offlineBody = await page.locator('body').innerText();
-  const offlineOk = offlineBody.includes('JobPilot') || offlineBody.includes('首页');
+  const offlineOk = offlineBody.includes('简历狂人') || offlineBody.includes('首页');
   step('离线仍可打开应用', offlineOk, offlineBody.slice(0, 40).replace(/\n/g, ' '));
   await shot(page, '12-offline');
   await context.setOffline(false);
@@ -318,7 +318,7 @@ const run = async () => {
   // 22. 剪藏工具页（书签脚本）
   await page.goto(`${BASE}/me/clip`, { waitUntil: 'domcontentloaded' });
   await page.waitForTimeout(500);
-  const bmHref = await page.locator('a:has-text("剪藏到 JobPilot")').getAttribute('href');
+  const bmHref = await page.locator('a:has-text("剪藏到简历狂人")').getAttribute('href');
   step('剪藏工具生成书签脚本', Boolean(bmHref && bmHref.startsWith('javascript:')), (bmHref ?? '').slice(0, 28));
 
   // 23. 剪藏落地页：解析 → 保存岗位

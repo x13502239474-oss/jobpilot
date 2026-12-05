@@ -1,6 +1,6 @@
 # 测试报告
 
-- 版本：JobPilot v1.0.0
+- 版本：简历狂人 v1.0.0
 - 时间：2026-12-05
 - 环境：Windows 11 · Node.js v22.22.2 · npm 10.9.7 · Microsoft Edge 158.0.4370.45（Chromium 内核）
 - 自动化视口：iPhone 13 Pro（390×844，DPR 3，触屏，Asia/Shanghai）／桌面 1440×900

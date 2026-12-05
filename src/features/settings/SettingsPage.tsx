@@ -83,7 +83,7 @@ export function SettingsPage() {
         </section>
 
         <p className="px-1 pb-2 text-[11.5px] leading-relaxed text-[var(--color-ink-400)]">
-          JobPilot 不提供自动投递、不接管招聘平台账号。所有投递动作都需要你在原始页面自行完成。
+          简历狂人不提供自动投递、不接管招聘平台账号。所有投递动作都需要你在原始页面自行完成。
         </p>
       </div>
     </div>

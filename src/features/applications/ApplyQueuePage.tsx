@@ -252,7 +252,7 @@ export function ApplyQueuePage() {
         </section>
 
         <p className="px-1 pb-2 text-[11.5px] leading-relaxed text-[var(--color-ink-400)]">
-          JobPilot 不会代你点击提交，也不会登录招聘平台账号。这样你的账号不会被风控，投递记录也全部真实可追溯。
+          简历狂人不会代你点击提交，也不会登录招聘平台账号。这样你的账号不会被风控，投递记录也全部真实可追溯。
         </p>
       </div>
 

@@ -124,7 +124,7 @@ export function JobImportPage() {
 
           <div className="rounded-[10px] border border-[var(--color-line)] bg-white px-4 py-3 text-[12.5px] leading-relaxed text-[var(--color-ink-500)]">
             <p className="mb-1 font-medium text-[var(--color-ink-700)]">为什么不自动抓取招聘网站？</p>
-            招聘平台普遍有登录限制与反爬策略，自动抓取既不稳定也可能违反平台协议。JobPilot 只处理你主动复制或导入的公开文本，不登录、不控制任何招聘账号。
+            招聘平台普遍有登录限制与反爬策略，自动抓取既不稳定也可能违反平台协议。简历狂人只处理你主动复制或导入的公开文本，不登录、不控制任何招聘账号。
           </div>
         </div>
       )}

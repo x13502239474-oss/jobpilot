@@ -1,6 +1,6 @@
 # 部署说明
 
-JobPilot 由两部分组成：
+简历狂人 由两部分组成：
 
 - **前端**：Vite 构建出的静态站点（`dist/`），内含 Service Worker 与 Manifest，必须通过 **HTTPS** 或 `localhost` 访问才能启用 PWA 安装与离线缓存。
 - **服务端**：Express（`server/`），提供 AI 代理、可选同步、以及可选的静态托管。
@@ -28,7 +28,7 @@ npm start                # 默认 http://0.0.0.0:8787
 ```ini
 # /etc/systemd/system/jobpilot.service
 [Unit]
-Description=JobPilot
+Description=简历狂人
 After=network.target
 
 [Service]

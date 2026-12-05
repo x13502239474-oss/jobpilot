@@ -50,7 +50,7 @@ export function DataPage() {
       const text = await f.text();
       const json = JSON.parse(text) as { app?: string };
       if (json.app !== 'jobpilot') {
-        toast('这不是 JobPilot 的备份文件', 'error');
+        toast('这不是简历狂人的备份文件', 'error');
         return;
       }
       setImporting(json);

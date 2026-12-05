@@ -19,9 +19,9 @@ export default defineConfig({
       includeAssets: ['favicon.svg', 'apple-touch-icon.png', 'icons/icon-192.png', 'icons/icon-512.png'],
       manifest: {
         id: '.',
-        name: 'JobPilot 求职助手',
-        short_name: 'JobPilot',
-        description: '面向中国大陆求职者的求职管理工具：简历、岗位匹配、批量处理、投递与面试管理。',
+        name: '简历狂人 · 智能求职助手',
+        short_name: '简历狂人',
+        description: '简历狂人：面向中国大陆求职者的智能求职助手，简历、岗位匹配、批量筛选、投递与面试管理。',
         lang: 'zh-CN',
         dir: 'ltr',
         start_url: '.',

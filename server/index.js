@@ -130,7 +130,7 @@ app.put('/api/sync/:token', rateLimit({ windowMs: 60 * 1000, max: 20 }), (req, r
     return res.status(400).json({ ok: false, error: '同步码需为 6-64 位字母、数字、下划线或短横线' });
   }
   if (!req.body || req.body.app !== 'jobpilot') {
-    return res.status(400).json({ ok: false, error: '不是合法的 JobPilot 数据快照' });
+    return res.status(400).json({ ok: false, error: '不是合法的简历狂人数据快照' });
   }
   const size = Buffer.byteLength(JSON.stringify(req.body));
   if (size > 6 * 1024 * 1024) {
@@ -175,7 +175,7 @@ if (existsSync(DIST)) {
   app.get('/', (_req, res) => {
     res
       .type('text/plain; charset=utf-8')
-      .send('JobPilot API 正在运行。前端尚未构建：请先执行 npm run build，或用 npm run dev 启动开发服务器。');
+      .send('简历狂人 API 正在运行。前端尚未构建：请先执行 npm run build，或用 npm run dev 启动开发服务器。');
   });
 }
 
@@ -186,9 +186,9 @@ app.use((err, _req, res, _next) => {
 });
 
 const server = app.listen(PORT, () => {
-  console.log(`[jobpilot] server listening on http://localhost:${PORT}`);
-  console.log(`[jobpilot] ai configured: ${aiStatus().configured ? aiStatus().model : 'no'}`);
-  console.log(`[jobpilot] static dist: ${existsSync(DIST) ? DIST : 'not built'}`);
+  console.log(`[jianli-kuangren] server listening on http://localhost:${PORT}`);
+  console.log(`[jianli-kuangren] ai configured: ${aiStatus().configured ? aiStatus().model : 'no'}`);
+  console.log(`[jianli-kuangren] static dist: ${existsSync(DIST) ? DIST : 'not built'}`);
 });
 
 for (const sig of ['SIGINT', 'SIGTERM']) {
